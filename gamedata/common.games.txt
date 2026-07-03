@@ -1,0 +1,53 @@
+/**
+ * XAI-System flat-file fallback for engine gamedata.
+ * The runtime normally loads common.games/master.games.txt.
+ */
+
+"Games"
+{
+	"#default"
+	{
+		"Signatures"
+		{
+			"SV_DropClient"
+			{
+				"library"   "engine"
+				"windows"   "\x55\x8B\xEC\x81\xEC\x2A\x2A\x2A\x2A\xA1\x2A\x2A\x2A\x2A\x33\xC5\x89\x45\x2A\x56\x57\x8B\x7D\x2A\x8D\x45\x2A\x50\x33\xF6"
+				"linux"     "@SV_DropClient"
+				"mac"       "@SV_DropClient"
+			}
+			"Cvar_DirectSet"
+			{
+				"library"   "engine"
+				"windows"   "\x55\x8B\xEC\x81\xEC\x2A\x2A\x2A\x2A\xA1\x2A\x2A\x2A\x2A\x33\xC5\x89\x45\x2A\x56\x8B\x75\x2A\x57\x8B\x7D\x2A\x85\xFF"
+				"linux"     "@Cvar_DirectSet"
+				"mac"       "@Cvar_DirectSet"
+			}
+		}
+	}
+
+	"*"
+	{
+		"CRC"
+		{
+			"engine"
+			{
+				"windows" "F7DCFFD9"
+				"windows" "2C9EDE6B"
+			}
+		}
+		"Signatures"
+		{
+			"SV_DropClient"
+			{
+				"library"   "engine"
+				"windows"   "\x55\x8B\x2A\x81\x2A\x2A\x2A\x2A\x2A\x8B\x2A\x2A\x53\x56\x8D"
+			}
+			"Cvar_DirectSet"
+			{
+				"library"   "engine"
+				"windows"   "\x55\x8B\x2A\x81\x2A\x2A\x2A\x2A\x2A\x56\x8B\x2A\x2A\x57\x8B\x2A\x2A\x85"
+			}
+		}
+	}
+}

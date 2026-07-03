@@ -1,0 +1,10 @@
+core/obj-*/
+modules/xai_bot_engine/obj/
+modules/xai_bot_engine/xai_system_metahook.dll
+modules/xai_bot_engine/tests/*.exe
+modules/xai_bot_engine/tests/*.o
+package/*
+!package/.keep
+*.pdb
+*.pyc
+__pycache__/

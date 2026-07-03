@@ -1,0 +1,26 @@
+# vim: set sts=2 ts=8 sw=2 tw=99 et ft=python:
+
+# XAI-System modules keep exact public filenames. The inherited MetaModule
+# helper adds a compatibility suffix and is used only by legacy base modules.
+binary = AMXX.Library(builder, 'xai_bot_engine')
+AMXX.ConfigureForModule(builder, binary.compiler)
+
+binary.compiler.defines += [
+  'HAVE_STDINT_H',
+]
+
+binary.sources = [
+  '../../public/sdk/amxxmodule.cpp',
+  'xai_bot_engine.cpp',
+]
+
+if builder.target_platform == 'windows':
+  binary.compiler.linkflags += [
+    '/EXPORT:AMXX_Query',
+    '/EXPORT:AMXX_Attach',
+    '/EXPORT:AMXX_Detach',
+    '/EXPORT:AMXX_PluginsLoaded',
+  ]
+
+AMXX.modules += [builder.Add(binary)]
+

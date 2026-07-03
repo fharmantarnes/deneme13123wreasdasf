@@ -1,0 +1,28 @@
+[bot_chat]
+iyi vurus oldu
+canim az, health ariyorum
+mermim az, silah bakiyorum
+roketciye dikkat
+ben arkadan dolasiyorum
+takim biraz dagildi
+bu adam beni takti kafaya
+asansore basiyorum
+silah degistiriyorum
+ust tarafa cikiyorum
+destek oynuyorum
+tamam sakin, daha bitmedi
+guzel hamleydi
+bu silah is yapmaz, daha iyisini ariyorum
+
+[bot_taunt]
+bu adam beni takti kafaya
+seni gormedim sanma
+kafana dogru yoneliyorum
+
+[bot_whine]
+canim az, health ariyorum
+mermim az, silah bakiyorum
+
+[bot_endgame]
+son hamle bu
+sakin ol, daha bitmedi

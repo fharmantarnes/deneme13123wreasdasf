@@ -1,0 +1,13 @@
+# vim: set sts=2 ts=8 sw=2 tw=99 et ft=python:
+
+binary = AMXX.Library(builder, 'xai_groq_bridge')
+AMXX.ConfigureForModule(builder, binary.compiler)
+binary.compiler.defines += ['HAVE_STDINT_H']
+binary.sources = [
+  '../../public/sdk/amxxmodule.cpp',
+  'xai_groq_bridge.cpp',
+]
+if builder.target_platform == 'linux':
+  binary.compiler.postlink += ['-ldl']
+AMXX.modules += [builder.Add(binary)]
+

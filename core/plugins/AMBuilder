@@ -1,0 +1,40 @@
+# vim: set ts=8 sts=2 sw=2 tw=99 et ft=python:
+import os
+
+_, (compiler_runtime,) = builder.AddCopy(AMXX.libpc300.binary, builder.localFolder)
+_, (compiler,) = builder.AddCopy(AMXX.amxxpc.binary, builder.localFolder)
+
+compiler_argv = [
+  os.path.join(os.curdir, 'xai_pc'),
+  '-i' + os.path.relpath(
+    os.path.join(builder.sourcePath, '..', 'plugins', 'include'),
+    os.path.join(builder.buildPath, builder.buildFolder)
+  ),
+  '-h',
+  '-E',
+]
+
+plugin_sources = [
+  'xai_auth.sma',
+  'xai_admin.sma',
+  'xai_menu.sma',
+  'xai_shop.sma',
+  'xai_extra_shop.sma',
+  'xai_hud.sma',
+  'xai_battleground.sma',
+  'xai_events.sma',
+  'xai_friends.sma',
+  'xai_groq.sma',
+]
+
+for filename in plugin_sources:
+  source = os.path.join(builder.sourcePath, '..', 'plugins', filename)
+  output = os.path.splitext(filename)[0] + '.xai'
+  command, (artifact,) = builder.AddCommand(
+    inputs = [compiler, compiler_runtime, source],
+    argv = compiler_argv + [source, '-o' + output],
+    outputs = [output],
+    dep_type = 'msvc',
+    weak_inputs = AMXX.generated_headers
+  )
+  AMXX.plugins[output] = artifact
